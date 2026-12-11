@@ -1,5 +1,7 @@
 # ENCORE dependence rankings
 
+Research software for *Which activities depend more on ecosystem services? Exact bounds from ENCORE*.
+
 How much can a complete set of dependency assessments tell us about the order of economic activities? This repository tests ordinal comparisons, missing links and rating sensitivity in ENCORE’s September 2025 release. It also checks a public segment-revenue example and separate mathematical examples of private valuation.
 
 The full run uses Python 3.10 or later and its standard library. No network calls, optimizer or API key are needed once the source CSV is available. The code runs offline. The original ENCORE matrix and generated output tables are excluded from this repository.
@@ -13,7 +15,7 @@ python3 check_manifest.py
 python3 verify.py --examples-only
 ```
 
-For the full analysis, obtain the September 2025 ENCORE knowledge base from [ENCORE Methodology & Downloads](https://encorenature.org/en/data-and-methodology/methodology). Sign-in may be required. The provider may offer a later version by default. Use the unchanged file named `06. Dependency mat ratings.csv` from the distribution whose overview workbook states September 2025. The verifier expects 62,214 bytes and SHA-256 `1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9`. Opening and saving the CSV in a spreadsheet can change its bytes.
+For the full analysis, obtain the September 2027 ENCORE knowledge base from [ENCORE Methodology & Downloads](https://encorenature.org/en/data-and-methodology/methodology). Sign-in may be required. The provider may offer a later version by default. Use the unchanged file named `06. Dependency mat ratings.csv` from the distribution whose overview workbook states September 2025. The verifier expects 62,214 bytes and SHA-256 `1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9`. Opening and saving the CSV in a spreadsheet can change its bytes.
 
 Set the path to your copy and choose a new output directory. Omit `--save results` to verify without keeping the computed files.
 
@@ -23,7 +25,22 @@ python3 verify.py --input "$MATRIX" --save results
 python3 code/lookup_pair.py 19 85 --input "$MATRIX" --results results
 ```
 
-The full run verifies 31 outputs against [reference SHA-256 digests](output_checksums.json). These comprise 25 ENCORE outputs, one issuer reconciliation and five analytical examples. Row IDs count from one after the header. Some activities share a code, so use row IDs in `results/encore_activity_keys.csv` to select a pair. The lookup reports feasible directions and whether a pair must remain strictly ordered in every maximum-coverage completion. Use rows 22 and 24 or 106 and 147 to inspect two cases. Rows 19 and 85 illustrate how a dependence comparison can change when the screen expands beyond shared services.
+The full run verifies 33 outputs against [reference SHA-256 digests](output_checksums.json). These comprise 27 ENCORE outputs, one issuer reconciliation and five analytical examples. Row IDs count from one after the header. Some activities share a code, so use row IDs in `results/encore_activity_keys.csv` to select a pair. The lookup reports feasible directions and whether a pair must remain strictly ordered in every maximum-coverage completion. Use rows 22 and 24 or 106 and 147 to inspect two cases. Rows 19 and 85 illustrate how a dependence comparison can change when the screen expands beyond shared services.
+
+## Exact minima and targeted assessment
+
+The standard verification also checks two new outputs. `minimum_coverage.json` contains the exact lower endpoints for the same comparison rule as the maximum. The smallest attainable counts are 4,669 under the ENCORE cultural convention and 4,665 under unrestricted grading. The [proof and health illustration](minimum/README.md) distinguish those counts from the 4,512 individual orders guaranteed before observing any missing entries.
+
+`assessment_yields.csv` gives all 3,872 possible single observations across the two specifications, including repeated outcomes across specifications. A row reports the number of initially open pairs newly settled by a strict order or a definitive deferral. A deferral means no admissible completion can give a strict order. `min_*` columns give the smallest count across all outcomes for that entry. `common_*` columns count the same pair identities resolved at every outcome. Counts weight each pair equally, keep the other unknowns free, and assume no probabilities or assessment costs.
+
+From the project root, set MATRIX to the original CSV. For instance, to audit just the steel and coke-oven comparison and the three beverage comparisons, run
+
+```bash
+python3 -B minimum/verify.py --input "$MATRIX"
+python3 -B code/assess.py --input "$MATRIX" --pair 70 74 --pair 22 23 --pair 22 24 --pair 23 24 --output selected.csv
+```
+
+Use a fresh output path. Omitting all `--pair` flags selects all 36,585 pairs. The script prints the smallest fixed list of entries needed for the selected actions. For each `RiSk`, i counts rows from one after the CSV header and k counts service columns from one after the six activity fields. To check the seven reversible pairs that are always strict at maximum coverage, add `--stability results/optimal_stability.csv` after verifying with `--save results`. The script reports their 14 required observations separately from any user selection. A fixed list must work before knowing any outcomes. These results do not assume maximum coverage for actual assessments.
 
 ## Interpreting the outputs
 

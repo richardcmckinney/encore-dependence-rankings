@@ -1,5 +1,6 @@
 {
   "additional_model_examples.json": "5e7e9844638eaf2375784ff3b06f3f4f42377396b1db9d9ba3d1287d9bbaf829",
+  "assessment_yields.csv": "a8603b22376768635cb33a00e635462423e9cde96e764df510964333251dbc14",
   "completion_witness.csv": "b1d47318b2b1cb69229eb26b468f88a90f06fd0af80543cc961633aaca1c9f3f",
   "covariance_rank_checks.json": "84c3793cdf6f179a00ef48a9264d0c9c36cd5882024b7e6a758b4873771a9ea5",
   "encore_activity_keys.csv": "9c0008cff96a0d12f9e1dc3845d267481eefb0fba2ca52a9523a045a260dff3c",
@@ -24,6 +25,7 @@
   "hii_shipbuilding_segments.json": "d6a5747efb86ff253f5fae47eea09308af6fb7d42b2adbdc1388bdae3b2f0e68",
   "information_and_risk.json": "2dcc02b8c67d212d26c9521680d7cb79cd3a927fecd3e5eed9654337be7225c6",
   "mathematical_illustrations.json": "acfd72549f3578468bc4543fbbd90f541a9526d115c2108a68026cc17efce9de",
+  "minimum_coverage.json": "a81615c2264ba32c79d08267da373e16f7e6ac29751ae0de1a5afd8de6171281",
   "optima_alternatives.csv": "ad05c4fab519d0eb0f0efabb2ee7e81a86a9e1072d7f7075f56f82f0f5ff1890",
   "optima_comparison.csv": "7aca953f2223a164a17ab4a6557af07473a985dec0e3506c83e77b8158dc00da",
   "optima_summary.json": "d3e7aef8b42c193875f210b2f60250ddc9a0bf6da3f177f69e1fc0c3d3527150",

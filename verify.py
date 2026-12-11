@@ -36,6 +36,8 @@ ENCORE_OUTPUTS = (
     "optima_summary.json",
     "optima_comparison.csv",
     "optima_alternatives.csv",
+    "minimum_coverage.json",
+    "assessment_yields.csv",
 )
 ISSUER_OUTPUT = "hii_shipbuilding_segments.json"
 EXAMPLE_OUTPUTS = (
@@ -91,6 +93,10 @@ def verify(input_path=None, save=None):
                 ROOT / "data" / "completion_certificate.json", "--results", output_dir)
             run("check_optima.py", "--input", input_path, "--witnesses",
                 ROOT / "data" / "optimal_examples.json", "--output-dir", output_dir)
+            with (output_dir / "minimum_coverage.json").open("wb") as receipt:
+                run("../minimum/verify.py", "--input", input_path, stdout=receipt)
+            run("assess.py", "--input", input_path, "--stability", output_dir / "optimal_stability.csv",
+                "--output", output_dir / "assessment_yields.csv")
         run("verify_illustrations.py", "--output", output_dir / "mathematical_illustrations.json")
         for script, output_name in (
             ("verify_formal.py", "formal_examples.json"),
