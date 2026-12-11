@@ -53,7 +53,7 @@ def load(source, certificate):
     return matrix, blocks
 
 
-def classify(matrix, blocks, unrestricted=False):
+def classify(matrix, blocks, unrestricted=False, *, observer=None):
     domains = {(i, k): (x,) if x >= 0 else
                tuple(range(6)) if unrestricted or k < 21 else (0, 5)
                for i, row in enumerate(matrix) for k, x in enumerate(row)}
@@ -184,6 +184,8 @@ def classify(matrix, blocks, unrestricted=False):
     patterns = 1
     for region, tests in components:
         n, labels, results = enumerate_component(region, tests, domains, base)
+        if observer is not None and len(results) > 1:
+            observer(region, tests, domains, base, n, labels, results)
         require(n > 0, 'Infeasible component')
         count *= n
         patterns *= len(results)
@@ -194,7 +196,7 @@ def classify(matrix, blocks, unrestricted=False):
     return outcomes, count, patterns
 
 
-def enumerate_component(region, tests, domains, base):
+def enumerate_component(region, tests, domains, base, *, project=()):
     """Count assignments and collect their distinct vectors of pair signs.
 
     Schedule each test after its last variable. Prefix values can be forgotten
@@ -211,6 +213,11 @@ def enumerate_component(region, tests, domains, base):
     schedule = [[] for x in order]
     for f in tests:
         schedule[max(order.index(x) for x in f[0])].append(f)
+    # Optional zero-cost observations emit grades alongside the pair outcomes.
+    # Attach them after selecting an order so they cannot change its efficiency.
+    for cell in sorted(project):
+        schedule[order.index(cell)].append(({cell}, [('grade', *cell)],
+                                            lambda at, c=cell: (at(c),)))
     labels = [e for step in schedule for f in step for e in f[1]]
     live = []
     for t in range(len(order)+1):
