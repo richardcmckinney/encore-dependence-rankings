@@ -4,7 +4,7 @@ Research software for *Which activities depend more on ecosystem services? Exact
 
 How much can a complete set of dependency assessments tell us about the order of economic activities? This repository tests ordinal comparisons, missing links and rating sensitivity in ENCORE’s September 2025 release. It also checks a public segment-revenue example and separate mathematical examples of private valuation.
 
-## Reproduce all 33 numerical outputs offline
+## Reproduce all 35 numerical outputs offline
 
 From the repository root, run this command with Python 3.10 or later and the standard library on Linux or macOS.
 
@@ -12,13 +12,13 @@ From the repository root, run this command with Python 3.10 or later and the sta
 python3 verify.py --save results
 ```
 
-The [September 2025 dependency matrix](data/encore_dependency_raw.csv), proof certificates and issuer figures are included. No separate download, credentials, network connection or optimizer are required for the analysis. The verifier checks the original matrix digest and compares each regenerated file with its [reference SHA-256 digest](output_checksums.json). The 33 outputs comprise 27 ENCORE files, one issuer reconciliation and five analytical examples.
+The [September 2025 dependency matrix](data/encore_dependency_raw.csv), proof certificates and issuer figures are included. No separate download, credentials, network connection or optimizer are required for the analysis. The verifier checks the original matrix digest and compares each regenerated file with its [reference SHA-256 digest](output_checksums.json). The 35 outputs comprise 29 ENCORE files, one issuer reconciliation and five analytical examples.
 
 Choose a new directory for each run. Use `python3 verify.py` to check everything without saving output files. To check the repository files against their [manifest](SHA256SUMS), run `python3 check_manifest.py`. See [source details](data/README.md) for the precise input version, coding, and optional source audit.
 
 An optional offline cross-check compares the CSV with the [selected values from the companion files](data/companion_extract.json). Run `python3 code/companion_extract.py` to check 6,775 grades, 363 dependency-link markers and 735 component markers using the standard library. [Instructions for the original-file audit](data/README.md) explain how to regenerate the extract from the archived distribution.
 
-For the 33 precomputed reference tables and figures, download the replication ZIP under [Releases](https://github.com/richardcmckinney/encore-dependence-rankings/releases). It includes the same input matrix and checks regenerated tables byte for byte.
+For the 35 precomputed reference outputs and the figure, download the replication ZIP under [Releases](https://github.com/richardcmckinney/encore-dependence-rankings/releases). It includes the same input matrix and checks regenerated tables byte for byte.
 
 ### Inspect a comparison
 
@@ -29,6 +29,33 @@ python3 code/lookup_pair.py 19 85 --results results
 ```
 
 Row IDs count from one after the header. Some activities share a code, so use row IDs in `results/encore_activity_keys.csv` to select a pair. The lookup reports feasible directions and whether a pair must remain strictly ordered in every maximum-coverage completion. Use rows 22 and 24 or 106 and 147 to inspect two cases. Rows 19 and 85 illustrate how a dependence comparison can change when the screen expands beyond shared services.
+
+## Minimum observation lists
+
+Run `python3 verify.py --save results` before these examples. Start with specific decisions. Each pair can favor either side or require deferral if the completed profiles tie or show opposing differences. The smallest **fixed list** is chosen before any grade is observed. Each observation reveals a single missing entry. Outcomes remain independent within the permitted sets. There are no probabilities, monetary weights or sampling costs in these counts.
+
+| Target group | Pairs | Distinct observations needed without assuming maximum coverage |
+|---|---:|---:|
+| Always strict but reversible at the maximum | 7 | 14 |
+| Reversible at the maximum | 26 | 72 |
+| Variable at the maximum | 78 | 104 |
+| Individually possible but never strict at the maximum | 292 | 248 |
+| All initially open pairs | 6,315 | 357 |
+
+The target groups overlap. The lists in `screening_lists.json` include each necessary cell once per group. An entry is necessary if changing it alone can change a target action. Changing the remaining independent entries one at a time proves sufficiency. For each of the 26 reversible pairs, every single observation leaves at least two actions possible at every grade. The program checks 457,380 incident pair and grade combinations under the cultural rule and 588,060 under the broader rule.
+
+To export the requirements for every pair and see the unique minimum list for a custom selection, use the following example. The first command includes two beverage pairs. Look under `unique_minimum_lists.selected` in the resulting JSON. The second ranks one-at-a-time assessments for those same pairs. Use new output paths and repeat `--pair` to add targets.
+
+```bash
+python3 code/screening_lists.py --stability results/optimal_stability.csv --pair 22 23 --pair 22 24 --export all_pairs.csv > selected.json
+python3 code/assess.py --pair 22 23 --pair 22 24 --output selected_yields.csv
+```
+
+### Conditional comparison
+
+Only if the true completion is independently known to attain 10,507 strict orders do the 78 varying targets require just 32 entries. The check in `decision_panels.json` supplies 27 mandatory entries. Add any three of four transport entries and any two of three education entries. Every one of these 12 minimum lists separates all 142,767,360 signed patterns. The observations cannot establish the assumption. Use 104 for the unrestricted set of completions of those same targets.
+
+The conditional verifier uses paired assignments to check 36 necessary contrasts. It compares projected readings and order vectors for each candidate list under the broader rule. It groups local patterns by the pairs they order and verifies constant directional multiplicity within each component. The products yield 330,480 sets and 432 assignments of direction per set. Pattern counts carry no probabilities.
 
 ## Exact minima and targeted assessment
 

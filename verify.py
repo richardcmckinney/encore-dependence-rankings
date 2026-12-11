@@ -38,6 +38,8 @@ ENCORE_OUTPUTS = (
     "optima_alternatives.csv",
     "minimum_coverage.json",
     "assessment_yields.csv",
+    "screening_lists.json",
+    "decision_panels.json",
 )
 ISSUER_OUTPUT = "hii_shipbuilding_segments.json"
 EXAMPLE_OUTPUTS = (
@@ -97,6 +99,9 @@ def verify(input_path=None, save=None):
                 run("../minimum/verify.py", "--input", input_path, stdout=receipt)
             run("assess.py", "--input", input_path, "--stability", output_dir / "optimal_stability.csv",
                 "--output", output_dir / "assessment_yields.csv")
+            with (output_dir / "screening_lists.json").open("wb") as output:
+                run("screening_lists.py", "--stability", output_dir / "optimal_stability.csv", stdout=output)
+            run("decision_panels.py", "--input", input_path, "--output", output_dir / "decision_panels.json")
         run("verify_illustrations.py", "--output", output_dir / "mathematical_illustrations.json")
         for script, output_name in (
             ("verify_formal.py", "formal_examples.json"),
