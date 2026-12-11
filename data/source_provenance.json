@@ -1,0 +1,43 @@
+{
+  "evidence_check_date": "2026-12-11",
+  "historical_provider_download_date": null,
+  "release_label": "September 2025",
+  "product_family_doi": "https://doi.org/10.34892/dz3x-y059",
+  "provider_download": "https://encorenature.org/en/data-and-methodology/methodology",
+  "release_label_evidence": {
+    "original_member": "01. Overview - IMPORTANT (READ ME).xlsx",
+    "bytes": 326695,
+    "sha256": "7289bbab22236c1a2f6c5fd316bbec7827d3721a39056e8cfe63cfcfdb0f8d65",
+    "worksheet": "1.Overview",
+    "cell": "A9",
+    "value": "Version: September 2025",
+    "check": "Independent byte, hash and cell-value checks of the archived original workbook."
+  },
+  "matrix": {
+    "original_member": "06. Dependency mat ratings.csv",
+    "bundle_path": "data/encore_dependency_raw.csv",
+    "bytes": 62214,
+    "sha256": "1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9",
+    "check": "Retrieved separately from the archived source folder also holding the overview workbook; byte-identical to the analysis input."
+  },
+  "provider_change_note": {
+    "original_member": "Summary of changes from July 2024 to September 2025.pdf",
+    "bytes": 176834,
+    "sha256": "ec73928e4f7bec7bb6d93869d45cda36729ad8e750704b560befc637aecc6678",
+    "locator": "Page 1, materiality changes table, third activity",
+    "dependency_change": "Transmission and distribution of electricity / Water flow regulation: VL (July 2024) to L (September 2025).",
+    "scope": "Single-grade stress on September 2025 data; the full 2024 export was not reconstructed."
+  },
+  "interpretive_sources": [
+    {
+      "url": "https://encorenature.org/en/data-and-methodology/materiality",
+      "locator": "Materiality Ratings, cultural-services paragraph",
+      "rule": "Every established dependency in the four cultural services receives VH."
+    },
+    {
+      "url": "https://encorenature.org/en/data-and-methodology/methodology",
+      "locator": "Dependency links and June 2024 Explanatory Note, page 13",
+      "rule": "N/A is an unlinked or inapplicable dependency, while ND indicates inadequate evidence for an expected link. Treating absence as an ordered bottom, omitting services from comparisons, and independent completions are analysis assumptions."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "ND_by_service": {
+    "Air Filtration": 3,
+    "Biological control": 45,
+    "Biomass provisioning": 7,
+    "Education, scientific and research services": 30,
+    "Genetic material": 6,
+    "Global climate regulation": 11,
+    "Local (micro and meso) climate regulation": 9,
+    "Noise attenuation": 8,
+    "Nursery population and habitat maintenance": 5,
+    "Other provisioning services - Animal-based energy": 7,
+    "Other regulating and maintenance service - Dilution by atmosphere and ecosystems": 22,
+    "Other regulating and maintenance service - Mediation of sensory impacts (other than noise)": 4,
+    "Pollination": 1,
+    "Rainfall pattern regulation": 4,
+    "Recreation related services": 28,
+    "Soil quality regulation": 5,
+    "Solid waste remediation": 61,
+    "Spiritual, artistic and symbolic services": 35,
+    "Visual amenity services": 28,
+    "Water purification": 44
+  },
+  "activities_with_ND": 145,
+  "all_materiality_grades_matched_in_06_and_08": 6775,
+  "distinct_services": 25,
+  "distinct_six_field_activity_keys": 271,
+  "distribution_label_in_01_1.Overview_A9": "Version: September 2025",
+  "file_03_narrative_entries_at_file_06_ND_cells": {
+    "ND": 363
+  },
+  "file_08_existing_nonrating_fields_at_file_06_ND_cells": {
+    "ND": 735
+  },
+  "matched_grades_by_source_label": {
+    "H": 226,
+    "L": 700,
+    "M": 856,
+    "N/A": 3026,
+    "ND": 363,
+    "VH": 346,
+    "VL": 1258
+  },
+  "original_members": {
+    "01. Overview - IMPORTANT (READ ME).xlsx": {
+      "bytes": 326695,
+      "sha256": "7289bbab22236c1a2f6c5fd316bbec7827d3721a39056e8cfe63cfcfdb0f8d65"
+    },
+    "03. Dependency links.csv": {
+      "bytes": 897580,
+      "sha256": "d7d3c7c6de79400321d9d43c88252ee891363e11892b48b06398209c9b727e56"
+    },
+    "06. Dependency mat ratings.csv": {
+      "bytes": 62214,
+      "sha256": "1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9"
+    },
+    "08. Dependency materiality detail.xlsx": {
+      "bytes": 144473,
+      "sha256": "51e5404ce64bd24fa7e9a0ddcf82d8f0d5356be728640de27c1bab073cfec278"
+    }
+  },
+  "workbook_label_in_08_Overview_F1": "Version: October 2024"
+}

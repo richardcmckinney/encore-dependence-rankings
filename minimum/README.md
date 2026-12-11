@@ -9,8 +9,9 @@ python3 -B minimum/verify.py
 python3 -B minimum/verify.py --input /path/to/encore_dependency_raw.csv
 ```
 
-The first command uses `data/encore_dependency_raw.csv`. Supply the original
-bytes, including the BOM and line endings. The program checks SHA-256
+The first command uses the included `data/encore_dependency_raw.csv`. The second
+accepts an independently obtained copy with the same byte order mark and line
+endings. Both commands check SHA-256
 `1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9`.
 
 | Admissible cultural ND outcomes | Exact minimum strict pairs | Fixed in all completions | Additional count at minimum |
@@ -63,7 +64,9 @@ comparisons and leaves all others unchanged.
 The Python code is MIT licensed. The ENCORE-derived proof files
 `primary.json` and `wide.json` are provided under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-They contain analytical assignments and proof coefficients. Supply the CSV separately from the September 2025 version of
+They contain analytical assignments and proof coefficients. The bundled
+[dependency matrix](../data/encore_dependency_raw.csv) is an unchanged copy
+from the September 2025 version of
 [ENCORE](https://doi.org/10.34892/dz3x-y059) by ENCORE Partners
 (Global Canopy, UNEP FI and UNEP-WCMC). Activity classification follows
 [United Nations ISIC Rev. 4](https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf).
