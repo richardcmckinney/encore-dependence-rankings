@@ -15,7 +15,7 @@ python3 check_manifest.py
 python3 verify.py --examples-only
 ```
 
-For the full analysis, obtain the September 2027 ENCORE knowledge base from [ENCORE Methodology & Downloads](https://encorenature.org/en/data-and-methodology/methodology). Sign-in may be required. The provider may offer a later version by default. Use the unchanged file named `06. Dependency mat ratings.csv` from the distribution whose overview workbook states September 2025. The verifier expects 62,214 bytes and SHA-256 `1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9`. Opening and saving the CSV in a spreadsheet can change its bytes.
+For the full analysis, obtain the September 2025 ENCORE knowledge base from [ENCORE Methodology & Downloads](https://encorenature.org/en/data-and-methodology/methodology). Sign-in may be required. The provider may offer a later version by default. Use the unchanged file named `06. Dependency mat ratings.csv` from the distribution whose overview workbook states September 2025. The verifier expects 62,214 bytes and SHA-256 `1f31dfe1c2fb74f6eb29f31246fbc607b8869d809cf9c1870711228ce6d184f9`. Opening and saving the CSV in a spreadsheet can change its bytes.
 
 Set the path to your copy and choose a new output directory. Omit `--save results` to verify without keeping the computed files.
 
