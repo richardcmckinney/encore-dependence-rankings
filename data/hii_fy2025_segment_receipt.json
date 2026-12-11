@@ -1,0 +1,17 @@
+{
+  "company": "Huntington Ingalls Industries, Inc.",
+  "period_end": "2025-12-31",
+  "currency_unit": "USD millions",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm",
+  "source_locator": "Form 10-K, Results of Operations by Segment, FY2025 table, pp. 72–73",
+  "verification_date": "2026-12-11",
+  "segments": [
+    {"name": "Ingalls", "product_sales": 2597, "service_revenue": 469, "intersegment": 12, "reported_total": 3078},
+    {"name": "Newport News", "product_sales": 5397, "service_revenue": 1109, "intersegment": 1, "reported_total": 6507},
+    {"name": "Mission Technologies", "product_sales": 139, "service_revenue": 2773, "intersegment": 132, "reported_total": 3044}
+  ],
+  "intersegment_eliminations": -145,
+  "consolidated_product_sales": 8133,
+  "consolidated_service_revenue": 4351,
+  "consolidated_sales_and_service_revenue": 12484
+}
